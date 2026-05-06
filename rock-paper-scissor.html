@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+    <p>Rock Paper Scissors</p>
+    <button onclick="
+        const computerChoice = pickRandomChoice();
+        const userChoice = 'Rock';
+        let result = '';
+        if (computerChoice==='Rock') {
+            result = 'It\'s a tie!';
+        } else if (computerChoice === 'Scissors') {
+            result = 'You win!';
+        } else {
+            result = 'Computer wins!';
+        }
+        alert(`You chose: ${userChoice}\nComputer chose: ${computerChoice}\n${result}`);
+           
+    ">Rock</button>
+    <button onclick="
+        const computerChoice = pickRandomChoice();
+        const userChoice = 'Paper';
+        let result = '';
+        if (computerChoice==='Paper') {
+            result = 'It\'s a tie!';
+        } else if (computerChoice === 'Rock') {
+            result = 'You win!';
+        } else {
+            result = 'Computer wins!';
+        }
+        alert(`You chose: ${userChoice}\nComputer chose: ${computerChoice}\n${result}`);
+    ">Paper</button>
+    <button onclick="
+        const computerChoice = pickRandomChoice();
+        const userChoice = 'Scissors';
+        let result = '';
+        if (computerChoice==='Scissors') {
+            result = 'It\'s a tie!';
+        } else if (computerChoice === 'Paper') {
+            result = 'You win!';
+        } else {
+            result = 'Computer wins!';
+        }
+        alert(`You chose: ${userChoice}\nComputer chose: ${computerChoice}\n${result}`);
+    ">Scissors</button>
+
+    
+    <script> 
+        function pickRandomChoice() {
+            const choices = ['Rock', 'Paper', 'Scissors'];
+            return choices[Math.floor(Math.random() * 3)];
+        }
+    
+    /*
+        const choices = ['Rock', 'Paper', 'Scissors'];
+        document.querySelectorAll('button').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                const userChoice = choices[index];
+                const computerChoice = choices[Math.floor(Math.random() * 3)];
+                let result = '';
+                if (userChoice === computerChoice) {
+                    result = "It's a tie!";
+                } else if (
+                    (userChoice === 'Rock' && computerChoice === 'Scissors') ||
+                    (userChoice === 'Paper' && computerChoice === 'Rock') ||
+                    (userChoice === 'Scissors' && computerChoice === 'Paper')
+                ) {
+                    result = "You win!";
+                } else {
+                    result = "Computer wins!";
+                }
+                alert(`You chose: ${userChoice}\nComputer chose: ${computerChoice}\n${result}`);
+            });
+        });
+        */
+    </script>
+</body>
+</html>
