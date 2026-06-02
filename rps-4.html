@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            background-color: rgb(25,25,25);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .title {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .game-button {
+            background-color: transparent;
+            border: 3px solid white;
+            width: 120px;
+            height: 120px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 60px;
+        }
+        .game-image {
+            height: 50px;
+        }
+        .result{
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .reset-score-button {
+            background-color: white;
+            border: none;
+            font-size: 16px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <p class="title">Rock Paper Scissors</p>
+    <button onclick="
+        playGame('Rock');
+    " class="game-button"><img src="images/rock-emoji.png" alt="Rock" class= "game-image"></button>
+    <button onclick="
+        playGame('Paper');
+    " class="game-button"><img src="images/paper-emoji.png" alt="Paper" class="game-image"></button>
+    <button onclick="
+        playGame('Scissors');
+    " class="game-button"><img src="images/scissors-emoji.png" alt="Scissors" class="game-image"></button>
+    <p class="js-result result"></p>
+    <p class="js-moves"></p>
+    <p class="js-score1"></p>
+    <button onclick="resetScore()" class="reset-score-button">Reset Score</button>
+    <script> 
+        let score = JSON.parse(localStorage.getItem('score')) ||  {
+            wins: 0,
+            losses: 0,
+            ties: 0
+        };
+        updateScore();
+        function resetScore() {
+            score.wins = 0;
+            score.losses = 0;
+            score.ties = 0;
+            localStorage.removeItem('score');
+            updateScore();
+            alert('Score has been reset!');
+        }
+        function playGame(playerMove) {
+            const computerMove = pickRandomChoice();
+            let result = '';
+            if (playerMove === computerMove) {
+                result = "It's a tie!";
+                score.ties++;
+            } else if (
+                (playerMove === 'Rock' && computerMove === 'Scissors') ||
+                (playerMove === 'Paper' && computerMove === 'Rock') ||
+                (playerMove === 'Scissors' && computerMove === 'Paper')
+            ) {
+                result = "You win!";
+                score.wins++;
+            } else {
+                result = "Computer wins!";
+                score.losses++;
+            }
+            localStorage.setItem('score', JSON.stringify(score));
+            updateScore();
+            document.querySelector('.js-result').textContent = result;
+            document.querySelector('.js-moves').innerHTML = `You <img src="images/${playerMove.toLowerCase()}-emoji.png" alt="${playerMove}" class="game-image"> Computer chose: <img src="images/${computerMove.toLowerCase()}-emoji.png" alt="${computerMove}" class="game-image">`;
+           }
+        
+
+        function pickRandomChoice() {
+            const choices = ['Rock', 'Paper', 'Scissors'];
+            return choices[Math.floor(Math.random() * 3)];
+        }
+        function updateScore() {
+            document.querySelector('.js-score1').textContent = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+        }
+
+    </script>
+</body>
+</html>
